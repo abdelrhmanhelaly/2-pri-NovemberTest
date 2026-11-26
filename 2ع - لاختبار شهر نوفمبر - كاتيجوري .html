@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي اختبارات شهر نوفمبر - علوم 2 إعدادي</title>
+    <!-- مكتبات التصدير والمؤثرات البصرية -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            /* النمط الداكن العصري (الافتراضي والأساسي) */
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 100%);
+            --card-bg: #111827;
+            --text-main: #f9fafb;
+            --text-muted: #a5b4fc;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --option-bg: #1f2937;
+            --option-border: #374151;
+            --status-bg: #182234;
+            --shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            --header-gradient: linear-gradient(90deg, #818cf8, #38bdf8);
+        }
+
+        body.theme-vibrant {
+            /* النمط الملون */
+            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f5f3ff 50%, #ecfdf5 100%);
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --text-main: #1e1b4b;
+            --text-muted: #4338ca;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --option-bg: #f8faff;
+            --option-border: #c7d2fe;
+            --status-bg: #eef2ff;
+            --shadow: 0 15px 35px rgba(79, 70, 229, 0.15);
+            --header-gradient: linear-gradient(90deg, #4f46e5, #06b6d4);
+        }
+
+        body.theme-light {
+            /* النمط الأبيض */
+            --bg-gradient: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --option-bg: #ffffff;
+            --option-border: #e2e8f0;
+            --status-bg: #f1f5f9;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --header-gradient: linear-gradient(90deg, #2563eb, #3b82f6);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .theme-switcher {
+            display: flex;
+            gap: 6px;
+            background: var(--status-bg);
+            padding: 5px;
+            border-radius: 30px;
+            border: 1px solid var(--option-border);
+        }
+
+        .theme-btn {
+            border: none;
+            background: none;
+            font-size: 0.88rem;
+            padding: 5px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .theme-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px dashed var(--option-border);
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+        }
+
+        header h1 {
+            background: var(--header-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.55rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .designer-tag {
+            background: var(--status-bg);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            display: inline-block;
+            font-weight: bold;
+            border: 1px solid var(--option-border);
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: var(--status-bg);
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            border: 1px solid var(--option-border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge-score { color: #10b981; }
+        .badge-lives { color: #f87171; }
+        .badge-skips { color: #fbbf24; }
+
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            scrollbar-width: none;
+        }
+        .category-tabs::-webkit-scrollbar { display: none; }
+
+        .cat-btn {
+            white-space: nowrap;
+            background: var(--status-bg);
+            border: 1px solid var(--option-border);
+            padding: 9px 15px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--text-muted);
+        }
+
+        .cat-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .cat-btn.summary-btn {
+            border: 1.8px solid #a855f7;
+            color: #c084fc;
+        }
+        .cat-btn.summary-btn.active {
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            color: #fff;
+        }
+
+        .start-prompt-box {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--status-bg);
+            border: 2px dashed var(--primary);
+            border-radius: 18px;
+            margin-bottom: 20px;
+        }
+
+        .start-prompt-box h3 {
+            color: var(--text-main);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .start-prompt-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn-start-cat {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-start-cat:hover {
+            background: var(--primary-hover);
+            transform: scale(1.03);
+        }
+
+        .question-box {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            min-height: 65px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            background: var(--option-bg);
+            border: 2px solid var(--option-border);
+            color: var(--text-main);
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            background: var(--status-bg);
+        }
+
+        .option-btn.correct {
+            background: #064e3b !important;
+            border-color: #10b981 !important;
+            color: #ecfdf5 !important;
+        }
+
+        .option-btn.wrong {
+            background: #7f1d1d !important;
+            border-color: #ef4444 !important;
+            color: #fef2f2 !important;
+            animation: shake 0.3s;
+        }
+
+        .actions-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            min-width: 110px;
+        }
+
+        .btn-skip { background: #78350f; color: #fde68a; }
+        .btn-calc-toggle {
+            background: #312e81;
+            color: #c7d2fe;
+            display: none;
+        }
+        .btn-end { background: #7f1d1d; color: #fecaca; }
+
+        /* نافذة الآلة الحاسبة المنبثقة */
+        .calculator-modal {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 280px;
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 1000;
+            padding: 14px;
+        }
+
+        .calc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .calc-display {
+            width: 100%;
+            height: 42px;
+            background: var(--status-bg);
+            border: 1px solid var(--option-border);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            text-align: left;
+            padding: 8px;
+            font-size: 1.2rem;
+            font-family: monospace;
+            color: var(--text-main);
+            direction: ltr;
+        }
+
+        .calc-keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .calc-btn {
+            padding: 10px 0;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 8px;
+            border: 1px solid var(--option-border);
+            background: var(--status-bg);
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .calc-btn.op { background: #312e81; color: #c7d2fe; }
+        .calc-btn.eq { background: #059669; color: white; grid-column: span 2; }
+        .calc-btn.clear { background: #991b1b; color: #fee2e2; }
+
+        /* ستايل شاشة التلخيص */
+        .summary-container {
+            display: none;
+            max-height: 620px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .summary-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            background: var(--status-bg);
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--option-border);
+        }
+
+        .btn-back-main {
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .summary-subtabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+        }
+
+        .sub-btn {
+            background: var(--status-bg);
+            border: 1px solid var(--option-border);
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .sub-btn.active {
+            background: #8b5cf6;
+            color: #fff;
+            border-color: #8b5cf6;
+        }
+
+        .summary-item {
+            background: var(--status-bg);
+            border-right: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            border-top: 1px solid var(--option-border);
+            border-left: 1px solid var(--option-border);
+            border-bottom: 1px solid var(--option-border);
+        }
+
+        .summary-item h4 {
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .summary-item p {
+            color: var(--text-main);
+            font-size: 0.94rem;
+            line-height: 1.6;
+        }
+
+        .formula-box {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.05rem;
+            direction: ltr;
+            text-align: center;
+            color: #38bdf8;
+            margin: 6px 0;
+            border: 1px dashed var(--option-border);
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* شاشة نهاية اللعبة */
+        .end-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .score-card {
+            background: var(--status-bg);
+            border: 2px solid var(--option-border);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 15px 0;
+            color: var(--text-main);
+        }
+
+        .score-card .final-score {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .share-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-share {
+            padding: 13px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp { background: #25d366; }
+        .btn-facebook { background: #1877f2; }
+        .btn-image { background: #8b5cf6; }
+        .btn-restart { background: var(--primary); margin-top: 5px; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+
+    <div class="container">
+        <!-- شريط تغيير المظهر -->
+        <div class="top-bar">
+            <span style="font-size: 0.88rem; font-weight: bold; color: var(--text-muted);">المظهر:</span>
+            <div class="theme-switcher">
+                <button class="theme-btn" id="btn-theme-vibrant" onclick="setTheme('vibrant')">ملون</button>
+                <button class="theme-btn" id="btn-theme-light" onclick="setTheme('light')">أبيض</button>
+                <button class="theme-btn active" id="btn-theme-dark" onclick="setTheme('dark')">داكن</button>
+            </div>
+        </div>
+
+        <!-- ترويسة اللعبة -->
+        <header>
+            <h1>🏆 تحدي اختبارات شهر نوفمبر - العلوم (2 إعدادي)</h1>
+            <div class="designer-tag">
+                مصمم اللعبة: أ/ عبد الرحمن عبد الله - 01021779644
+            </div>
+        </header>
+
+        <!-- واجهة التلخيص والمراجعة الشاملة -->
+        <div id="summary-view" class="summary-container">
+            <div class="summary-header-bar">
+                <button class="btn-back-main" onclick="returnToGame()">🔙 العودة للعبة</button>
+                <span style="font-weight: bold; font-size: 0.95rem; color: var(--text-muted);">كراسة المراجعة الشاملة (مقرر شهر نوفمبر)</span>
+            </div>
+            <div class="summary-subtabs">
+                <button class="sub-btn active" onclick="showSummaryTab('defs', this)">📖 المصطلحات والتعريفات</button>
+                <button class="sub-btn" onclick="showSummaryTab('reasons', this)">💡 علل وماذا يحدث</button>
+                <button class="sub-btn" onclick="showSummaryTab('devices', this)">🧪 التفاعلات والمقارنات</button>
+                <button class="sub-btn" onclick="showSummaryTab('laws', this)">⚖️ الصيغ والقوانين</button>
+            </div>
+            <div id="summary-content"></div>
+        </div>
+
+        <!-- واجهة الأسئلة -->
+        <div id="game-view">
+            <!-- شريط الأقسام -->
+            <div class="category-tabs" id="category-tabs"></div>
+
+            <!-- شاشة بدء التحدي لكل كاتيجوري -->
+            <div id="cat-start-screen" class="start-prompt-box">
+                <h3 id="cat-start-title">اسم الكاتيجوري</h3>
+                <p id="cat-start-info">معلومات الأسئلة...</p>
+                <button class="btn-start-cat" onclick="startCategoryQuiz()">▶️ بدء التحدي الآن</button>
+            </div>
+
+            <!-- محتوى الاختبار الفعلي -->
+            <div id="quiz-active-area" style="display: none;">
+                <!-- شريط الحالة (بدون وقت) -->
+                <div class="status-bar">
+                    <span class="badge-score">🏆 النقاط: <span id="score-val">0</span></span>
+                    <span class="badge-lives">❤️ المحاولات: <span id="lives-val">4/4</span></span>
+                    <span class="badge-skips">⏩ التخطي: <span id="skips-val">3/3</span></span>
+                </div>
+
+                <!-- كارت السؤال والخيارات -->
+                <div class="question-box" id="question-text">جارٍ تحميل السؤال...</div>
+                <div class="options-grid" id="options-container"></div>
+
+                <!-- أزرار التحكم -->
+                <div class="actions-bar">
+                    <button class="btn-action btn-skip" id="btn-skip" onclick="skipQuestion()">⏩ تخطي السؤال</button>
+                    <button class="btn-action btn-calc-toggle" id="btn-calc-toggle" onclick="toggleCalculator()">🧮 الآلة الحاسبة</button>
+                    <button class="btn-action btn-end" id="btn-end" onclick="endGame('manual')">🛑 إنهاء التحدي</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة النتيجة وشهادة التقدير -->
+        <div id="end-view" class="end-screen">
+            <div class="score-card" id="export-card">
+                <h2>شهادة إنجاز التحدي 🎓</h2>
+                <p style="color: var(--text-muted); margin-top: 5px;">اختبارات شهر نوفمبر - مادة العلوم (الصف الثاني الإعدادي)</p>
+                <div class="final-score" id="final-score-val">0</div>
+                <p id="evaluation-text" style="font-weight: bold; font-size: 1.15rem; color: #10b981; line-height: 1.6;"></p>
+                <div style="margin-top: 15px; border-top: 1px dashed var(--option-border); padding-top: 10px; font-size: 0.85rem; color: var(--text-muted);">
+                    إعداد الأستاذ: عبد الرحمن عبد الله | هاتف: 01021779644
+                </div>
+            </div>
+
+            <!-- خيارات المشاركة والحفظ -->
+            <div class="share-buttons">
+                <button class="btn-share btn-image" onclick="downloadResultImage()">📸 تحميل النتيجة كصورة للستوري</button>
+                <button class="btn-share btn-whatsapp" onclick="shareWhatsApp()">💬 إرسال النتيجة عبر واتساب</button>
+                <button class="btn-share btn-facebook" onclick="shareFacebook()">🌐 نسخ النتيجة للنشر على فيسبوك</button>
+                <button class="btn-share btn-restart" onclick="restartGame()">🔄 إعادة اللعب بأسئلة متجددة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الآلة الحاسبة المنبثقة -->
+    <div class="calculator-modal" id="calculator-modal">
+        <div class="calc-header">
+            <span>آلة حاسبة المعمل 🧮</span>
+            <span style="cursor:pointer;" onclick="toggleCalculator()">✖</span>
+        </div>
+        <input type="text" id="calc-display" class="calc-display" readonly value="0">
+        <div class="calc-keys">
+            <button class="calc-btn clear" onclick="calcClear()">C</button>
+            <button class="calc-btn op" onclick="calcInput('/')">÷</button>
+            <button class="calc-btn op" onclick="calcInput('*')">×</button>
+            <button class="calc-btn op" onclick="calcBackspace()">⌫</button>
+
+            <button class="calc-btn" onclick="calcInput('7')">7</button>
+            <button class="calc-btn" onclick="calcInput('8')">8</button>
+            <button class="calc-btn" onclick="calcInput('9')">9</button>
+            <button class="calc-btn op" onclick="calcInput('-')">-</button>
+
+            <button class="calc-btn" onclick="calcInput('4')">4</button>
+            <button class="calc-btn" onclick="calcInput('5')">5</button>
+            <button class="calc-btn" onclick="calcInput('6')">6</button>
+            <button class="calc-btn op" onclick="calcInput('+')">+</button>
+
+            <button class="calc-btn" onclick="calcInput('1')">1</button>
+            <button class="calc-btn" onclick="calcInput('2')">2</button>
+            <button class="calc-btn" onclick="calcInput('3')">3</button>
+            <button class="calc-btn op" onclick="calcInput('.')">.</button>
+
+            <button class="calc-btn" onclick="calcInput('0')">0</button>
+            <button class="calc-btn eq" onclick="calcCalculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        // نظام المؤثرات الصوتية
+        let audioCtx;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                if (type === 'correct') {
+                    const notes = [659.25, 880];
+                    notes.forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.12);
+
+                        gain.gain.setValueAtTime(0, now + i * 0.12);
+                        gain.gain.linearRampToValueAtTime(0.18, now + i * 0.12 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+
+                        osc.start(now + i * 0.12);
+                        osc.stop(now + i * 0.12 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    [160, 120].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.15);
+
+                        gain.gain.setValueAtTime(0.22, now + idx * 0.15);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.15 + 0.14);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+
+                        osc.start(now + idx * 0.15);
+                        osc.stop(now + idx * 0.15 + 0.14);
+                    });
+                } else if (type === 'win') {
+                    const chord = [523.25, 659.25, 783.99, 1046.50];
+                    chord.forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+
+                        gain.gain.setValueAtTime(0, now + idx * 0.1);
+                        gain.gain.linearRampToValueAtTime(0.15, now + idx * 0.1 + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.45);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+
+                        osc.start(now + idx * 0.1);
+                        osc.stop(now + idx * 0.1 + 0.45);
+                    });
+                }
+            } catch (e) {
+                console.log("Audio waiting for user click");
+            }
+        }
+
+        // قاعدة بيانات التلخيص الشاملة لمقرر شهر نوفمبر
+        const summaryData = {
+            defs: [
+                { title: "الحرارة النوعية", desc: "كمية الحرارة اللازمة لرفع درجة حرارة 1 كيلوجرام (1 kg) من المادة بمقدار 1°C (وحدة قياسها J/kg.°C)." },
+                { title: "التوصيل الحراري", desc: "انتقال الطاقة الحرارية خلال الأجسام الصلبة من نقطة إلى أخرى دون انتقال جسيماتها من مواضعها." },
+                { title: "الحمل الحراري", desc: "انتقال الطاقة الحرارية في الموائع (السوائل والغازات) عن طريق صعود جسيمات الوسط الأعلى في درجة الحرارة (الأقل كثافة) وهبوط الجسيمات الأقل في درجة الحرارة (الأكبر كثافة)." },
+                { title: "الاتزان الحراري", desc: "الحالة التي تتساوى عندها درجة حرارة نظامين مختلفين في درجة الحرارة بعد تلامسهما." },
+                { title: "نسيم البحر", desc: "ظاهرة طبيعية يتحرك فيها الهواء البارد نهاراً من البحر باتجاه اليابس نتيجة لاختلاف درجة الحرارة." },
+                { title: "الردياتير", desc: "نظام التبريد المتصل بمحركات السيارة لحمايتها من التلف بفعل الارتفاع في درجة الحرارة." },
+                { title: "التفاعل الكيميائي", desc: "عملية كسر الروابط الموجودة بين ذرات جزيئات المواد المتفاعلة (المتفاعلات) وتكوين روابط جديدة بين ذرات جزيئات المواد الناتجة (النواتج)." },
+                { title: "المعادلة الكيميائية الرمزية الموزونة", desc: "معادلة كيميائية رمزية يتساوى فيها أعداد ذرات كل عنصر من عناصر المواد المتفاعلة مع أعداد ذرات نفس العنصر في المواد الناتجة عنه." },
+                { title: "قانون بقاء الكتلة (المادة)", desc: "مجموع كتل المواد الداخلة في التفاعل الكيميائي يساوي مجموع كتل المواد الناتجة عنه (المادة لا تفنى ولا تستحدث من العدم ولكنها تتحول من صورة إلى أخرى)." },
+                { title: "العوامل الحفازة", desc: "مواد تزيد من سرعة التفاعل الكيميائي دون أن تُستهلك أو تتغير." }
+            ],
+            reasons: [
+                { title: "علل: وجود أنظمة تبريد داخل أجهزة الكمبيوتر تستخدم فيها مواد جيدة التوصيل كالفضة؟", desc: "للتخلص من الحرارة المتولدة في المكونات الداخلية للأجهزة والتي قد تؤدي إلى ضعف أدائها وربما تلفها." },
+                { title: "علل: توضع المدفأة على أرضية الغرفة، بينما يُثبت الفريزر أعلى الثلاجة؟", desc: "المدفأة على الأرض ليرتفع الهواء الدافئ (الأقل كثافة) لأعلى ويهبط محله الهواء البارد (الأعلى كثافة) لأسفل. الفريزر بالأعلى ليهبط الهواء البارد (الأعلى كثافة) لأسفل ويصعد محله الهواء الدافئ (الأقل كثافة) لأعلى." },
+                { title: "علل: يستخدم الزئبق في صناعة الترمومترات؟", desc: "لأن حرارته النوعية منخفضة مقارنة بباقي السوائل وبالتالي ترتفع درجة حرارته سريعاً عند اكتساب كمية صغيرة من الحرارة." },
+                { title: "علل: تنتقل حرارة الشمس إلينا عن طريق الإشعاع؟", desc: "لأن انتقال الحرارة بالإشعاع لا يحتاج إلى وجود وسط مادي (وتتكون من موجات كهرومغناطيسية سرعتها 300,000 كم/ث)." },
+                { title: "علل: تتمكن الثعابين من صيد فرائسها ليلاً؟", desc: "لوجود مستشعرات حسية في مقدمة رأس الثعابين تمكنها من استقبال الأشعة تحت الحمراء الصادرة من أجسام الفرائس." },
+                { title: "علل: احتراق الخشب تغير كيميائي، بينما انصهار الجليد تغير فيزيائي؟", desc: "لأن احتراق الخشب ينتج عنه مواد جديدة تختلف في خواصها الكيميائية عن الخشب الأصلي، بينما انصهار الجليد يغير من حالته الفيزيائية وشكله بالحرارة دون تغيير في التركيب الكيميائي." },
+                { title: "علل: عند حرق شريط من الماغنسيوم لابد من ارتداء قناع واق؟", desc: "لتفادي أضرار الضوء الساطع الناتج عن احتراقه." },
+                { title: "علل: مقدار الارتفاع في درجة الحرارة للمادة الواحدة يقل بزيادة كتلتها عند اكتسابها كمية من الحرارة؟", desc: "لأن الطاقة الحرارية التي تكتسبها المادة تتوزع على عدد أكبر من الجسيمات فيزداد متوسط طاقة حركة الجسيمات بمقدار أقل." }
+            ],
+            devices: [
+                { title: "مقارنة: المواد الموصلة حرارياً vs المواد العازلة حرارياً", desc: "<strong>الموصلة:</strong> مواد جيدة التوصيل للحرارة (توصيليتها مرتفعة) مثل: الماس والفلزات كالألومنيوم والنحاس والفضة.<br><strong>العازلة:</strong> مواد رديئة التوصيل للحرارة (توصيليتها منخفضة جداً) مثل: الخشب والبلاستيك والبولي إستيرين." },
+                { title: "مقارنة: التغير الفيزيائي vs التغير الكيميائي", desc: "<strong>الفيزيائي:</strong> تغير في حالة أو شكل المادة دون تغير تركيبها الكيميائي (مثل: انصهار الثلج والشمع، ذوبان السكر في الماء، تسامي اليود).<br><strong>الكيميائي:</strong> تغير ينتج عنه مواد جديدة تختلف خواصها الكيميائية عن المواد الأصلية (مثل: احتراق الخشب والسكر، صدأ الحديد، قلي البيض، تعفن الفاكهة)." },
+                { title: "مقارنة: الطوب المفرغ vs المصمت، والماء vs الثلج", desc: "• التوصيلية الحرارية للطوب الطفلي المفرغ <strong>أقل من</strong> الطوب الطفلي المصمت (وتوضع بينها ألواح البولي إستيرين العازلة).<br>• الحرارة النوعية للماء <strong>أكبر من</strong> الحرارة النوعية للثلج." },
+                { title: "الاستدلال على حدوث التفاعل الكيميائي وتصاعد الغازات", desc: "• <strong>بيكربونات الصوديوم (صودا الخبز) + حمض الأسيتيك (الخل):</strong> يحدث فوران ويتصاعد غاز ثاني أكسيد الكربون.<br>• <strong>شريط الماغنسيوم + حمض الهيدروكلوريك المخفف:</strong> يتصاعد غاز الهيدروجين.<br>• <strong>تسخين الصودا الكاوية مع الزيت والتقليب:</strong> يتغير القوام ويتكون الصابون." }
+            ],
+            laws: [
+                { title: "صيغ كيميائية هامة جداً وردت بالامتحانات", desc: "• <strong>نترات الفضة:</strong> AgNO3<br>• <strong>نترات الصوديوم:</strong> NaNO3<br>• <strong>الراسب الناتج من تفاعل نترات الفضة مع كلوريد الصوديوم:</strong> كلوريد الفضة (AgCl) ولونه أبيض." },
+                { title: "معلومات وتجميعات أساسية", desc: "• <strong>العوامل المؤثرة على مقدار تغير درجة حرارة الجسم:</strong> كتلة المادة، نوع المادة، حالة المادة.<br>• <strong>ترتيب المواد تصاعدياً حسب التوصيلية الحرارية:</strong> الحديد < النحاس < الفضة < الماس.<br>• <strong>أهمية الثرموجراف:</strong> التصوير في الظلام والكشف عن درجة حرارة الأجسام.<br>• <strong>أهمية طلاء أنابيب السخانات الشمسية بالأسود:</strong> زيادة امتصاصها للأشعة تحت الحمراء فترتفع درجة حرارة الماء بها بدرجة أكبر." }
+            ]
+        };
+
+        // بنك الأسئلة الشامل لكافة اختبارات شهر نوفمبر الـ 5 بدون حذف أي سؤال أو جزئية
+        const rawQuestionBank = {
+            "اختبار شهر نوفمبر (1)": [
+                { q: "1(أ) صوب ما تحته خط: عند إضافة صودا الخبز للخل يتصاعد غاز (الهيدروجين).", correctText: "ثاني أكسيد الكربون", wrongOptions: ["الأكسجين", "النيتروجين", "الكلور"] },
+                { q: "1(ب-1) ما المقصود بـ (الحرارة النوعية)؟", correctText: "كمية الحرارة اللازمة لرفع درجة حرارة 1 كيلوجرام (1 kg) من المادة بمقدار 1°C", wrongOptions: ["مقياس لمتوسط طاقة حركة الجسيمات المكونة للمادة", "الحالة التي تتساوى عندها درجة حرارة نظامين بعد تلامسهما", "مقياس لمدى قابلية المادة لتوصيل الحرارة خلالها"] },
+                { q: "1(ب-2) ما المقصود بـ (التوصيل الحراري)؟", correctText: "انتقال الطاقة الحرارية خلال الأجسام الصلبة من نقطة إلى أخرى دون انتقال جسيماتها من مواضعها", wrongOptions: ["انتقال الحرارة في الموائع بصعود الساخن وهبوط البارد", "انتقال الحرارة في الفراغ دون الحاجة لوجود وسط مادي", "تغير في حالة أو شكل المادة دون تغير تركيبها الكيميائي"] },
+                { q: "1(ب-3) ما المقصود بـ (قانون بقاء الكتلة)؟", correctText: "مجموع كتل المواد الداخلة في التفاعل الكيميائي يساوي مجموع كتل المواد الناتجة عنه", wrongOptions: ["سرعة التفاعل الكيميائي تزداد بإضافة العوامل الحفازة", "كمية الحرارة المكتسبة تساوي كمية الحرارة المفقودة دائماً", "أعداد الجزيئات المتفاعلة تساوي أعداد الجزيئات الناتجة دائماً"] },
+                { q: "2(أ) اختر الإجابة الصحيحة: جسمان (A) و (B) حدث بينهما انتقال للحرارة من (A) إلى (B) لفترة مناسبة، فإن درجة حرارة الجسم (B) مقارنة بدرجة حرارة الجسم (A) تكون:", correctText: "أقل قبل التلامس", wrongOptions: ["أكبر قبل التلامس", "أكبر بعد التلامس", "أقل عند الاتزان الحراري"] },
+                { q: "2(ب-1) علل لما يأتي: وجود أنظمة تبريد داخل أجهزة الكمبيوتر تستخدم فيها مواد جيدة التوصيل للحرارة مثل الفضة؟", correctText: "للتخلص من الحرارة المتولدة في المكونات الداخلية للأجهزة والتي قد تؤدي إلى ضعف أدائها وربما تلفها", wrongOptions: ["لعزل المكونات الداخلية عن الهواء البارد المحيط", "لتحويل الطاقة الكهربية إلى طاقة حرارية مخزنة", "لزيادة سرعة المعالج عن طريق رفع درجة حرارته"] },
+                { q: "2(ب-2) علل لما يأتي: توضع المدفأة على أرضية الغرفة؟", correctText: "ليرتفع الهواء الدافئ (الأقل كثافة) لأعلى ويهبط محله الهواء البارد (الأعلى كثافة) لأسفل حتى يتم توزيع الحرارة", wrongOptions: ["ليهبط الهواء الدافئ (الأكبر كثافة) لأسفل ويصعد البارد لأعلى", "لأن الحرارة تنتقل في الهواء بالتوصيل الحراري فقط", "لحماية أسلاك المدفأة من التلف الحراري"] },
+                { q: "3(أ) اكتب المصطلح العلمي الدال على العبارة الآتية: نظام التبريد المتصل بمحركات السيارة.", correctText: "الردياتير", wrongOptions: ["الثرموجراف", "الترمومتر الزئبقي", "السخان الشمسي"] },
+                { q: "3(ب-1) قارن بين المواد الموصلة حرارياً والمواد العازلة حرارياً من حيث التعريف والأمثلة:", correctText: "الموصلة: توصيليتها مرتفعة (مثل الماس والفضة والنحاس) | العازلة: توصيليتها منخفضة جداً (مثل الخشب والبلاستيك)", wrongOptions: ["الموصلة: توصيليتها منخفضة (مثل الخشب) | العازلة: توصيليتها مرتفعة (مثل الألومنيوم)", "الموصلة: لا تسمح بمرور الحرارة (مثل الماس) | العازلة: تنقل الحرارة بسرعة (مثل البلاستيك)", "الموصلة: سوائل فقط | العازلة: غازات فقط"] },
+                { q: "3(ب-2) قارن بين التغير الفيزيائي والتغير الكيميائي من حيث التعريف والأمثلة:", correctText: "الفيزيائي: تغير في الشكل أو الحالة دون تغير التركيب (انصهار الثلج) | الكيميائي: ينتج مواد جديدة تختلف في الخواص (احتراق الخشب)", wrongOptions: ["الفيزيائي: ينتج مواد جديدة (صدأ الحديد) | الكيميائي: تغير في الشكل فقط (ذوبان السكر)", "الفيزيائي: تغير دائم في التركيب (احتراق الخشب) | الكيميائي: تغير مؤقت في الحالة (انصهار الثلج)", "كلاهما ينتج عنه مواد جديدة تختلف في الخواص الكيميائية"] }
+            ],
+
+            "اختبار شهر نوفمبر (2)": [
+                { q: "1(أ) ضع علامة (✓) أو (✕) مع التصويب: نسيم البحر هي ظاهرة طبيعية يتحرك فيها الهواء البارد من اليابس إلى البحر.", correctText: "عبارة خاطئة (✕) — التصويب: يتحرك الهواء البارد من البحر إلى اليابس", wrongOptions: ["عبارة صحيحة (✓)", "عبارة خاطئة (✕) — التصويب: يتحرك الهواء الساخن من البحر إلى اليابس", "عبارة خاطئة (✕) — التصويب: تحدث هذه الظاهرة ليلاً فقط"] },
+                { q: "1(ب-1) ما المقصود بـ (المعادلة الكيميائية الرمزية الموزونة)؟", correctText: "معادلة كيميائية رمزية يتساوى فيها أعداد ذرات كل عنصر من عناصر المواد المتفاعلة مع أعداد ذرات نفس العنصر في المواد الناتجة", wrongOptions: ["معادلة لفظية توضح أسماء المواد المتفاعلة والناتجة فقط", "معادلة يتساوى فيها عدد جزيئات المتفاعلات مع عدد جزيئات النواتج دائماً", "مواد تزيد من سرعة التفاعل الكيميائي دون أن تستهلك"] },
+                { q: "1(ب-2) ما المقصود بـ (العوامل الحفازة)؟", correctText: "مواد تزيد من سرعة التفاعل الكيميائي دون أن تُستهلك أو تتغير", wrongOptions: ["مواد تدخل في التفاعل وتتحول إلى نواتج جديدة", "مواد تقلل من درجة حرارة التفاعل حتى يتوقف تماماً", "روابط كيميائية تتكون بين ذرات المواد الناتجة"] },
+                { q: "1(ب-3) ما المقصود بـ (الاتزان الحراري)؟", correctText: "الحالة التي تتساوى عندها درجة حرارة نظامين مختلفين في درجة الحرارة بعد تلامسهما", wrongOptions: ["كمية الحرارة اللازمة لرفع درجة حرارة 1 كجم من المادة بمقدار 1°C", "انتقال الحرارة من الجسم الأقل في درجة الحرارة إلى الأعلى", "مقياس لمتوسط طاقة حركة الجسيمات المكونة للمادة"] },
+                { q: "2(أ) أكمل ما يأتي: يتكون الإشعاع الشمسي من موجات ........ وتنتشر في الفراغ بسرعة ........", correctText: "كهرومغناطيسية / 300000 km/s", wrongOptions: ["ميكانيكية / 340 m/s", "صوتية / 3000 km/s", "كهرومغناطيسية / 300 km/s"] },
+                { q: "2(ب-1) قارن بين قوالب الطوب الطفلي المفرغ وقوالب الطوب الطفلي المصمت من حيث التوصيلية الحرارية:", correctText: "التوصيلية الحرارية للطوب الطفلي المفرغ أقل من التوصيلية الحرارية للطوب الطفلي المصمت", wrongOptions: ["التوصيلية الحرارية للطوب الطفلي المفرغ أكبر من المصمت", "التوصيلية الحرارية متساوية في النوعين تماماً", "الطوب المفرغ موصل جيد للحرارة بينما المصمت عازل"] },
+                { q: "2(ب-2) قارن بين الماء والثلج من حيث الحرارة النوعية:", correctText: "الحرارة النوعية للماء أكبر من الحرارة النوعية للثلج", wrongOptions: ["الحرارة النوعية للماء أقل من الحرارة النوعية للثلج", "الحرارة النوعية للماء تساوي الحرارة النوعية للثلج", "الحرارة النوعية للثلج ضعف الحرارة النوعية للماء"] },
+                { q: "3(أ) استخرج العبارة غير المناسبة، ثم اكتب ما يربط بين باقي العبارات: (صدأ الحديد / احتراق السكر / انصهار الثلج / قلي البيض).", correctText: "انصهار الثلج — والباقي أمثلة للتغيرات الكيميائية", wrongOptions: ["صدأ الحديد — والباقي أمثلة للتغيرات الفيزيائية", "قلي البيض — والباقي تغيرات في حالة المادة فقط", "احتراق السكر — والباقي تغيرات لا ينتج عنها مواد جديدة"] },
+                { q: "3(ب-1) كيف يُستدل على حدوث تفاعل كيميائي عند: إضافة بيكربونات الصوديوم إلى حمض الأسيتيك المخفف؟", correctText: "يحدث فوران ويتصاعد غاز ثاني أكسيد الكربون", wrongOptions: ["يتكون راسب أبيض ولا يتصاعد أي غاز", "يتصاعد غاز الهيدروجين الذي يشتعل بفرقعة", "يتغير اللون إلى الأزرق الداكن دون فوران"] },
+                { q: "3(ب-2) كيف يُستدل على حدوث تفاعل كيميائي عند: تسخين خليط من الصودا الكاوية مع الزيت والتقليب المستمر؟", correctText: "يتغير القوام ويتكون الصابون", wrongOptions: ["يتصاعد غاز ثاني أكسيد الكربون بشدة", "ينصهر الخليط ويتحول إلى بخار ماء", "يتكون راسب أسود من الكربون"] }
+            ],
+
+            "اختبار شهر نوفمبر (3)": [
+                { q: "1(أ) اكتب الصيغة الكيميائية لـ (نترات الفضة):", correctText: "AgNO3", wrongOptions: ["NaNO3", "AgCl", "Ag2O"] },
+                { q: "1(ب-1) رتب المواد التالية تصاعدياً حسب توصيليتها الحرارية: (النحاس - الفضة - الماس - الحديد).", correctText: "الحديد < النحاس < الفضة < الماس", wrongOptions: ["الماس < الفضة < النحاس < الحديد", "النحاس < الحديد < الفضة < الماس", "الفضة < النحاس < الحديد < الماس"] },
+                { q: "1(ب-2) اذكر أمثلة لبعض التفاعلات الكيميائية التي تحدث في الحياة اليومية:", correctText: "قلي البيض، اشتعال الألعاب النارية، تعفن الفاكهة، وتقطيع ثمرة تفاح وتركها معرضة للهواء", wrongOptions: ["انصهار الثلج، ذوبان السكر في الماء، وتبخر الماء", "تقطيع الورق، طحن السكر، وتشكيل المعادن", "انصهار الشمع، تجمد الماء، وتسامي اليود"] },
+                { q: "1(ب-3) ما خطوات حدوث التفاعل الكيميائي؟", correctText: "1- كسر الروابط بين ذرات جزيئات المواد المتفاعلة 2- إعادة ترتيب الذرات وتكوين روابط جديدة في المواد الناتجة", wrongOptions: ["1- تكوين روابط في المتفاعلات 2- كسر الروابط في النواتج", "تغير حالة المادة من الصلبة إلى السائلة دون كسر أي روابط", "تحويل ذرات عنصر إلى ذرات عنصر آخر جديد تماماً"] },
+                { q: "2(أ) اكتب المصطلح العلمي الدال على العبارة الآتية: المادة لا تفنى ولا تستحدث من العدم ولكنها تتحول من صورة إلى أخرى.", correctText: "قانون بقاء المادة (الكتلة)", wrongOptions: ["قانون بقاء الطاقة الحرارية", "التفاعل الكيميائي", "الاتزان الحراري"] },
+                { q: "2(ب-1) علل لما يأتي: يستخدم الزئبق في صناعة الترمومترات؟", correctText: "لأن حرارته النوعية منخفضة مقارنة بباقي السوائل وبالتالي ترتفع درجة حرارته سريعاً عند اكتساب كمية صغيرة من الحرارة", wrongOptions: ["لأن حرارته النوعية مرتفعة جداً فلا يتأثر بالحرارة", "لأنه مادة عازلة رديئة التوصيل للحرارة", "لأنه يتجمد عند درجة حرارة الغرفة"] },
+                { q: "2(ب-2) علل لما يأتي: تنتقل حرارة الشمس إلينا عن طريق الإشعاع؟", correctText: "لأن انتقال الحرارة بالإشعاع لا يحتاج إلى وجود وسط مادي", wrongOptions: ["لوجود تيارات حمل هوائية تملأ الفضاء الخارجي", "لأن الفضاء الخارجي موصل جيد للحرارة بالتوصيل", "لأن الشمس جسم معتم يمتص الحرارة من الأرض"] },
+                { q: "3(أ) ضع علامة (✓) أو (✕) مع التصويب: يتصاعد غاز ثاني أكسيد الكربون عند إضافة حمض الهيدروكلوريك المخفف إلى شريط الماغنسيوم.", correctText: "عبارة خاطئة (✕) — التصويب: يتصاعد غاز الهيدروجين", wrongOptions: ["عبارة صحيحة (✓)", "عبارة خاطئة (✕) — التصويب: يتصاعد غاز الأكسجين", "عبارة خاطئة (✕) — التصويب: لا يحدث تفاعل ولا يتصاعد غاز"] },
+                { q: "3(ب-1) ما نوع التغير الحادث عند: انصهار الشمع؟", correctText: "تغير فيزيائي", wrongOptions: ["تغير كيميائي", "تفاعل اتحاد مباشر", "تغير نووي"] },
+                { q: "3(ب-2) ما نوع التغير الحادث عند: صدأ الحديد؟", correctText: "تغير كيميائي", wrongOptions: ["تغير فيزيائي", "تغير في الشكل فقط", "اتزان حراري"] }
+            ],
+
+            "اختبار شهر نوفمبر (4)": [
+                { q: "1(أ) صوب ما تحته خط: الصيغة الكيميائية لمركب نترات الصوديوم هي (AgNO3).", correctText: "NaNO3", wrongOptions: ["NaCl", "Na2CO3", "KNO3"] },
+                { q: "1(ب-1) علل لما يأتي: تتمكن الثعابين من صيد فرائسها ليلاً؟", correctText: "لوجود مستشعرات حسية في مقدمة رأس الثعابين تمكنها من استقبال الأشعة تحت الحمراء الصادرة من أجسام الفرائس", wrongOptions: ["لأن عيونها ترى الضوء الأبيض في الظلام الدامس", "لأنها تعتمد على التوصيل الحراري عن بُعد", "لأنها تطلق موجات صوتية ترتد من الفريسة"] },
+                { q: "1(ب-2) علل لما يأتي: احتراق الخشب تغير كيميائي، بينما انصهار الجليد تغير فيزيائي؟", correctText: "لأن احتراق الخشب ينتج عنه مواد جديدة تختلف في خواصها الكيميائية، بينما انصهار الجليد يغير الحالة الفيزيائية دون تغيير التركيب الكيميائي", wrongOptions: ["لأن احتراق الخشب تغير في الشكل فقط، بينما انصهار الجليد ينتج مادة جديدة", "لأن انصهار الجليد يحتاج لحرارة عالية جداً بينما احتراق الخشب لا يحتاج", "لأن الخشب مادة موصلة للحرارة والجليد مادة عازلة"] },
+                { q: "1(ب-3) علل لما يأتي: عند حرق شريط من الماغنسيوم لابد من ارتداء قناع واق؟", correctText: "لتفادي أضرار الضوء الساطع", wrongOptions: ["لتفادي غاز الكلور السام المتصاعد", "لزيادة سرعة احتراق شريط الماغنسيوم", "لمنع انصهار شريط الماغنسيوم"] },
+                { q: "2(أ) أكمل العبارة الآتية: من العوامل المؤثرة على مقدار تغير درجة حرارة الجسم (النظام): ........ و ........ و ........", correctText: "كتلة المادة / نوع المادة / حالة المادة", wrongOptions: ["لون المادة / شكل الإناء / الضغط الجوي", "حجم الغرفة / كثافة الهواء / سرعة الضوء", "عدد الذرات / نوع الرابطة / العامل الحفاز"] },
+                { q: "2(ب) من الشكل المقابل (إناء به ماء يُسخن على لهب): ما طريقة انتقال الحرارة في كل من (1: مقبض الإناء المعدني)، (2: حركة الماء داخل الإناء)، (3: الدفء المنبعث حول اللهب) على الترتيب؟", correctText: "(1) التوصيل / (2) الحمل / (3) الإشعاع", wrongOptions: ["(1) الحمل / (2) التوصيل / (3) الإشعاع", "(1) الإشعاع / (2) الحمل / (3) التوصيل", "(1) التوصيل / (2) الإشعاع / (3) الحمل"] },
+                { q: "3(أ) اختر الإجابة الصحيحة مما بين الإجابات المعطاة: كل مما يأتي مواد جيدة التوصيل للحرارة، عدا:", correctText: "الخشب", wrongOptions: ["الحديد", "الألومنيوم", "النحاس"] },
+                { q: "3(ب-1) ما المقصود بـ (نسيم البحر)؟", correctText: "ظاهرة طبيعية يتحرك فيها الهواء البارد نهاراً من البحر باتجاه اليابس نتيجة لاختلاف درجة الحرارة", wrongOptions: ["ظاهرة يتحرك فيها الهواء الساخن ليلاً من البحر لليابس", "تيارات مائية دافئة تصعد من قاع البحر إلى السطح", "انتقال حرارة الشمس إلى مياه البحر بالإشعاع"] },
+                { q: "3(ب-2) ما المقصود بـ (الحمل الحراري)؟", correctText: "انتقال الطاقة الحرارية في الموائع عن طريق صعود جسيمات الوسط الأعلى في درجة الحرارة (الأقل كثافة) وهبوط الجسيمات الأقل في درجة الحرارة (الأكبر كثافة)", wrongOptions: ["انتقال الطاقة الحرارية في المواد الصلبة دون انتقال الجسيمات", "انتقال الحرارة في الفراغ على هيئة موجات كهرومغناطيسية", "تساوي درجة حرارة جسمين متلامسين بعد فترة من الزمن"] }
+            ],
+
+            "اختبار شهر نوفمبر (5)": [
+                { q: "1(أ) أكمل ما يأتي: وحدة قياس الحرارة النوعية هي:", correctText: "J/kg.°C", wrongOptions: ["kg/m³", "J/s", "°C/kg"] },
+                { q: "1(ب-1) اذكر أهمية واحدة لكل من: (جهاز الردياتير).", correctText: "يقوم بتبريد محركات السيارة لحمايتها من التلف بفعل الارتفاع في درجة الحرارة", wrongOptions: ["التصوير في الظلام والكشف عن درجة حرارة الأجسام", "عزل حوائط المباني لتقليل تكلفة تكييف الهواء", "قياس متوسط طاقة حركة جزيئات الماء"] },
+                { q: "1(ب-2) اذكر أهمية واحدة لكل من: (الثرموجراف).", correctText: "التصوير في الظلام والكشف عن درجة حرارة الأجسام", wrongOptions: ["تبريد محركات السيارات ومنع تلفها", "زيادة سرعة التفاعلات الكيميائية في المعمل", "قياس كتلة المواد الداخلة في التفاعل"] },
+                { q: "1(ب-3) اذكر أهمية واحدة لكل من: (طلاء أنابيب السخانات الشمسية باللون الأسود).", correctText: "تعمل على زيادة امتصاصها للأشعة تحت الحمراء فترتفع درجة حرارة الماء بها بدرجة أكبر", wrongOptions: ["عكس الأشعة تحت الحمراء بعيداً عن الماء حتى لا يغلي", "تقليل التوصيلية الحرارية للأنابيب المعدنية", "حماية الأنابيب من التفاعلات الفيزيائية"] },
+                { q: "2(أ) صوب ما تحته خط: توضع ألواح من (الحديد) العازلة للحرارة بين قوالب الطوب المفرغ عند تشييد حوائط المباني.", correctText: "البولي إستيرين", wrongOptions: ["الألومنيوم", "النحاس", "الفضة"] },
+                { q: "2(ب-1) ما المقصود بالتفاعل الكيميائي؟", correctText: "عملية كسر الروابط الموجودة بين ذرات جزيئات المواد المتفاعلة وتكوين روابط جديدة بين ذرات جزيئات المواد الناتجة", wrongOptions: ["تغير في حالة أو شكل المادة دون تغير تركيبها الكيميائي", "مواد تزيد من سرعة التفاعل دون أن تستهلك أو تتغير", "مجموع كتل المواد المتفاعلة يساوي مجموع كتل النواتج"] },
+                { q: "2(ب-2) اكتب الصيغة الكيميائية للراسب الناتج من تفاعل محلول نترات الفضة ومحلول كلوريد الصوديوم مع ذكر لونه:", correctText: "AgCl / لونه أبيض", wrongOptions: ["NaNO3 / لونه أبيض", "AgCl / لونه أسود", "AgNO3 / لونه أزرق"] },
+                { q: "3(أ) اختر الإجابة الصحيحة مما بين الإجابات المعطاة: أي مما يلي يُعد تغير كيميائي؟", correctText: "احتراق السكر", wrongOptions: ["تسامي اليود", "انصهار الشمع", "انتشار مادة في الفراغ"] },
+                { q: "3(ب-1) علل لما يأتي: مقدار الارتفاع في درجة الحرارة للمادة الواحدة يقل بزيادة كتلتها عند اكتسابها كمية من الحرارة؟", correctText: "لأن الطاقة الحرارية التي تكتسبها المادة تتوزع على عدد أكبر من الجسيمات فيزداد متوسط طاقة حركة الجسيمات بمقدار أقل", wrongOptions: ["لأن الحرارة النوعية للمادة تزداد بزيادة كتلتها", "لأن الجسيمات تتوقف عن الحركة عند زيادة الكتلة", "لأن المادة تتحول إلى مادة عازلة للحرارة بزيادة كتلتها"] },
+                { q: "3(ب-2) علل لما يأتي: يُثبت الفريزر أعلى الثلاجة؟", correctText: "ليهبط الهواء البارد (الأعلى كثافة) لأسفل ويصعد محله الهواء الدافئ (الأقل كثافة) لأعلى حتى يتم توزيع البرودة في جميع أنحاء الثلاجة", wrongOptions: ["ليصعد الهواء البارد (الأقل كثافة) لأعلى ويهبط الدافئ لأسفل", "لأن الهواء البارد ينتقل في الثلاجة بالتوصيل الحراري", "لإبعاد الفريزر عن موتور الثلاجة الموجود بالأسفل فقط"] }
+            ]
+        };
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // متغيرات التحكم الأساسية في اللعبة (4 قلوب و 3 تخطيات بدون وقت)
+        let currentCategory = "اختبار شهر نوفمبر (1)";
+        let activeQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let lives = 4;
+        let skips = 3;
+        let isAnsweringBlocked = false;
+        let questionTimeout = null;
+
+        function setTheme(theme) {
+            document.body.className = `theme-${theme}`;
+            document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.remove("active"));
+            const targetBtn = document.getElementById(`btn-theme-${theme}`);
+            if (targetBtn) targetBtn.classList.add("active");
+        }
+
+        function initCategoryTabs() {
+            const tabsContainer = document.getElementById("category-tabs");
+            tabsContainer.innerHTML = "";
+
+            const summaryBtn = document.createElement("button");
+            summaryBtn.className = `cat-btn summary-btn ${currentCategory === 'summary' ? 'active' : ''}`;
+            summaryBtn.innerText = "📚 كراسة التلخيص الشاملة";
+            summaryBtn.onclick = () => openSummaryView();
+            tabsContainer.appendChild(summaryBtn);
+
+            Object.keys(rawQuestionBank).forEach(cat => {
+                const btn = document.createElement("button");
+                btn.className = `cat-btn ${cat === currentCategory ? 'active' : ''}`;
+                btn.innerText = cat;
+                btn.onclick = () => selectCategory(cat);
+                tabsContainer.appendChild(btn);
+            });
+        }
+
+        function openSummaryView() {
+            clearTimeout(questionTimeout);
+            isAnsweringBlocked = false;
+            currentCategory = "summary";
+            document.getElementById("game-view").style.display = "none";
+            document.getElementById("end-view").style.display = "none";
+            document.getElementById("calculator-modal").style.display = "none";
+            document.getElementById("summary-view").style.display = "block";
+            initCategoryTabs();
+            const firstSubBtn = document.querySelector(".sub-btn");
+            showSummaryTab('defs', firstSubBtn);
+        }
+
+        function returnToGame() {
+            document.getElementById("summary-view").style.display = "none";
+            document.getElementById("game-view").style.display = "block";
+            selectCategory("اختبار شهر نوفمبر (1)");
+        }
+
+        function showSummaryTab(tabKey, btnEl) {
+            document.querySelectorAll(".sub-btn").forEach(b => b.classList.remove("active"));
+            if (btnEl) {
+                btnEl.classList.add("active");
+            }
+
+            const contentDiv = document.getElementById("summary-content");
+            contentDiv.innerHTML = "";
+
+            const items = summaryData[tabKey] || [];
+            items.forEach(item => {
+                const box = document.createElement("div");
+                box.className = "summary-item";
+                let extraHtml = "";
+                if (item.formula) {
+                    extraHtml = `<div class="formula-box">${item.formula}</div>`;
+                }
+                box.innerHTML = `<h4>${item.title}</h4>${extraHtml}<p>${item.desc}</p>`;
+                contentDiv.appendChild(box);
+            });
+        }
+
+        // اختيار الكاتيجوري وإظهار شاشة البدء المخصصة له (بدون وقت)
+        function selectCategory(cat) {
+            if (isAnsweringBlocked) return;
+            clearTimeout(questionTimeout);
+            currentCategory = cat;
+            document.getElementById("summary-view").style.display = "none";
+            document.getElementById("end-view").style.display = "none";
+            document.getElementById("calculator-modal").style.display = "none";
+            document.getElementById("game-view").style.display = "block";
+
+            document.getElementById("btn-calc-toggle").style.display = "none";
+
+            initCategoryTabs();
+
+            const qCount = rawQuestionBank[cat].length;
+
+            document.getElementById("cat-start-title").innerText = `نموذج: ${cat}`;
+            document.getElementById("cat-start-info").innerHTML = `عدد الأسئلة في هذا النموذج: <strong>${qCount} سؤالاً</strong> (شاملة جميع جزئيات الامتحان بدون وقت محدد)<br>لديك <strong>4 قلوب</strong> للمحاولة و <strong>3 تخطيات</strong>. هل أنت مستعد لخوض التحدي؟`;
+
+            document.getElementById("cat-start-screen").style.display = "block";
+            document.getElementById("quiz-active-area").style.display = "none";
+        }
+
+        // بدء الاختبار الفعلي للكاتيجوري
+        function startCategoryQuiz() {
+            document.getElementById("cat-start-screen").style.display = "none";
+            document.getElementById("quiz-active-area").style.display = "block";
+
+            // عرض الأسئلة بترتيب الامتحان الأساسي أو عشوائي (هنا عشوائي للتفاعل كما في اللعبة الأصلية)
+            activeQuestions = shuffleArray(rawQuestionBank[currentCategory]);
+            currentQuestionIndex = 0;
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnsweringBlocked = false;
+
+            if (currentQuestionIndex >= activeQuestions.length) {
+                activeQuestions = shuffleArray(rawQuestionBank[currentCategory]);
+                currentQuestionIndex = 0;
+            }
+
+            const rawQ = activeQuestions[currentQuestionIndex];
+            document.getElementById("question-text").innerText = `${currentQuestionIndex + 1}. ${rawQ.q}`;
+
+            const allOptions = shuffleArray([rawQ.correctText, ...rawQ.wrongOptions]);
+            const correctIndex = allOptions.indexOf(rawQ.correctText);
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            allOptions.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(idx, btn, correctIndex);
+                optionsContainer.appendChild(btn);
+            });
+
+            updateStatusBar();
+        }
+
+        function checkAnswer(selectedIdx, btnElement, correctIndex) {
+            if (isAnsweringBlocked) return;
+            isAnsweringBlocked = true;
+
+            const allOptionButtons = document.querySelectorAll(".option-btn");
+
+            if (selectedIdx === correctIndex) {
+                btnElement.classList.add("correct");
+                score += 10;
+                playSound('correct');
+                confetti({ particleCount: 35, spread: 55, origin: { y: 0.8 } });
+            } else {
+                btnElement.classList.add("wrong");
+                allOptionButtons[correctIndex].classList.add("correct");
+                lives--;
+                playSound('wrong');
+            }
+
+            updateStatusBar();
+
+            questionTimeout = setTimeout(() => {
+                if (lives <= 0) {
+                    endGame('lives');
+                } else {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }
+            }, 1200);
+        }
+
+        function skipQuestion() {
+            if (isAnsweringBlocked || skips <= 0) return;
+            skips--;
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function updateStatusBar() {
+            document.getElementById("score-val").innerText = score;
+            document.getElementById("lives-val").innerText = `${lives}/4`;
+            document.getElementById("skips-val").innerText = `${skips}/3`;
+
+            const skipBtn = document.getElementById("btn-skip");
+            if (skips <= 0) {
+                skipBtn.style.opacity = "0.5";
+                skipBtn.style.cursor = "not-allowed";
+            } else {
+                skipBtn.style.opacity = "1";
+                skipBtn.style.cursor = "pointer";
+            }
+        }
+
+        function endGame(reason = 'normal') {
+            clearTimeout(questionTimeout);
+            isAnsweringBlocked = false;
+            playSound('win');
+            document.getElementById("game-view").style.display = "none";
+            document.getElementById("summary-view").style.display = "none";
+            document.getElementById("calculator-modal").style.display = "none";
+            document.getElementById("end-view").style.display = "block";
+
+            document.getElementById("final-score-val").innerText = `${score} نقطة`;
+
+            let evalText = "";
+            if (reason === 'lives') {
+                evalText = "❤️ لقد استنفدت محاولاتك الأربعة! أداء بطولي ومثابرة رائعة، راجع كراسة التلخيص لتعود أقوى.";
+            }
+
+            if (score >= 120) {
+                evalText += (evalText ? "<br>" : "") + "🌟 ما شاء الله تبارك الله! عبقري متوج في العلوم ومستوى استثنائي يشرف معلمك!";
+                confetti({ particleCount: 150, spread: 100 });
+            } else if (score >= 70) {
+                evalText += (evalText ? "<br>" : "") + "👏 بطل متميز وذكي جداً! أوشكت على الدرجة الكاملة، جهد يستحق التقدير والإعجاب.";
+            } else {
+                evalText += (evalText ? "<br>" : "") + "💪 عاش يا بطل! بداية واعدة ومجهود مقدّر جداً، راجع كراسة التلخيص وستحقق أعلى الدرجات بإذن الله.";
+            }
+
+            document.getElementById("evaluation-text").innerHTML = evalText;
+        }
+
+        function downloadResultImage() {
+            const card = document.getElementById("export-card");
+            html2canvas(card, { scale: 2.5 }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = `نتيجة_اختبارات_نوفمبر_2ع_${score}_نقطة.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+
+        function shareWhatsApp() {
+            const text = `حققتُ ${score} نقطة في تحدي اختبارات شهر نوفمبر (علوم الصف الثاني الإعدادي)! 🏆\nتحت إشراف الأستاذ: عبد الرحمن عبد الله (01021779644).\nهل تستطيع كسر هذا الرقم؟`;
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareFacebook() {
+            const text = `أنهيتُ بنجاح مسابقة اختبارات شهر نوفمبر (علوم الصف الثاني الإعدادي) وحققتُ ${score} نقطة! 🚀\nتصميم وإعداد الأستاذ: عبد الرحمن عبد الله - 01021779644`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("تم نسخ نص النتيجة بنجاح! يمكنك الآن لصقها في بوست على فيسبوك.");
+            });
+        }
+
+        function restartGame() {
+            clearTimeout(questionTimeout);
+            isAnsweringBlocked = false;
+            score = 0;
+            lives = 4;
+            skips = 3;
+            calcClear();
+            document.getElementById("end-view").style.display = "none";
+            document.getElementById("summary-view").style.display = "none";
+            document.getElementById("calculator-modal").style.display = "none";
+            document.getElementById("game-view").style.display = "block";
+            selectCategory("اختبار شهر نوفمبر (1)");
+        }
+
+        // دوال الآلة الحاسبة
+        let calcVal = "0";
+        function toggleCalculator() {
+            const modal = document.getElementById("calculator-modal");
+            modal.style.display = modal.style.display === "block" ? "none" : "block";
+        }
+        function calcInput(char) {
+            if (calcVal === "0" && char !== ".") {
+                calcVal = char;
+            } else {
+                calcVal += char;
+            }
+            document.getElementById("calc-display").value = calcVal;
+        }
+        function calcClear() {
+            calcVal = "0";
+            document.getElementById("calc-display").value = calcVal;
+        }
+        function calcBackspace() {
+            calcVal = calcVal.slice(0, -1);
+            if (calcVal === "") calcVal = "0";
+            document.getElementById("calc-display").value = calcVal;
+        }
+        function calcCalculate() {
+            try {
+                const res = Function('"use strict";return (' + calcVal + ')')();
+                calcVal = String(Number(res.toFixed(4)));
+                document.getElementById("calc-display").value = calcVal;
+            } catch (err) {
+                document.getElementById("calc-display").value = "خطأ";
+                calcVal = "0";
+            }
+        }
+
+        window.onload = () => {
+            setTheme('dark');
+            selectCategory("اختبار شهر نوفمبر (1)");
+            document.body.addEventListener('click', () => getAudioContext(), { once: true });
+        };
+    </script>
+</body>
+</html>
